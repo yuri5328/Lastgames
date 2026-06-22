@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Last Games | Servidor Minecraft Bedrock</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Configurações Globais e Temas (Dark Mode Gamer) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a0c14;
+            color: #ffffff;
+            overflow-x: hidden;
+            display: block;
+        }
+
+        /* Cabeçalho / Navegação */
+        header {
+            background-color: rgba(16, 20, 35, 0.95);
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #1f263e;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00ffcc;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Seção Principal (Hero) */
+        .hero {
+            padding: 80px 10% 60px 10%;
+            text-align: center;
+            background: linear-gradient(180deg, #101423 0%, #0a0c14 100%);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .hero h1 span {
+            color: #00ffcc;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #a0aabf;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            line-height: 1.6;
+        }
+
+        /* Container de Informações do Servidor */
+        .server-info-box {
+            background-color: #14192d;
+            border: 2px solid #1f263e;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 550px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .badge-bedrock {
+            background-color: #e63946;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .connection-details {
+            margin-top: 15px;
+            text-align: left;
+            background-color: #0a0c14;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #00ffcc;
+        }
+
+        .connection-details p {
+            margin: 5px 0;
+            font-size: 16px;
+            text-align: left;
+            color: #ffffff;
+        }
+
+        .connection-details strong {
+            color: #00ffcc;
+        }
+
+        /* Seção de Recursos/Destaques */
+        .features {
+            padding: 60px 10%;
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            border-spacing: 20px 0;
+        }
+
+        .feature-card {
+            display: table-cell;
+            background-color: #14192d;
+            border: 1px solid #1f263e;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            vertical-align: top;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ffcc;
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            color: #00ffcc;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #a0aabf;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Botão da Loja (Carrinho) */
+        .shop-btn {
+            display: inline-block;
+            margin-top: 20px;
+            background-color: #ffb703;
+            color: #0a0c14;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: background 0.3s ease;
+        }
+
+        .shop-btn:hover {
+            background-color: #fb8500;
+        }
+
+        .shop-btn i {
+            margin-right: 8px;
+        }
+
+        /* Botão Flutuante do Discord (Canto Inferior Direito) */
+        .discord-floating-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #5865F2;
+            color: #ffffff;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(88, 101, 242, 0.4);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            z-index: 999;
+        }
+
+        .discord-floating-btn:hover {
+            transform: scale(1.1);
+            background-color: #4752c4;
+        }
+
+        .discord-floating-btn i {
+            font-size: 30px;
+        }
+
+        /* Tooltip de aviso no botão do Discord */
+        .discord-floating-btn::before {
+            content: "Fale Conosco";
+            position: absolute;
+            left: -110px;
+            background-color: #14192d;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border: 1px solid #1f263e;
+            white-space: nowrap;
+        }
+
+        .discord-floating-btn:hover::before {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 40px 10%;
+            background-color: #101423;
+            color: #64748b;
+            font-size: 14px;
+            border-top: 1px solid #1f263e;
+        }
+
+        /* Responsividade para telas menores */
+        @media (max-width: 768px) {
+            .features {
+                display: block;
+            }
+            .feature-card {
+                display: block;
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Last Games</div>
+    </header>
+
+    <section class="hero">
+        <h1>Bem-vindo à <span>Last Games</span></h1>
+        <p>Explore o melhor ambiente de sobrevivência e adrenalina. Entre agora mesmo no nosso servidor e comece a sua jornada!</p>
+        
+        <div class="server-info-box">
+            <span class="badge-bedrock">Somente Minecraft Bedrock</span>
+            <h2>Informações de Conexão</h2>
+            <div class="connection-details">
+                <p><strong>IP:</strong> ls.anarquia.bed.net.br</p>
+                <p><strong>Porta:</strong> 21104</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h3>Performance Total</h3>
+            <p>Garantimos um <strong>servidor sem lag</strong> para que sua gameplay seja fluida. Além disso, nossa equipe está pronta para te ajudar: <strong>atendemos 24 horas por dia</strong>!</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+            <h3>Last AI Integrada</h3>
+            <p>Conheça a <strong>Last AI</strong>, um bot exclusivo e próprio do nosso servidor que conta com inteligência artificial totalmente integrada para interagir e ajudar a comunidade.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fa-solid fa-basket-shopping"></i>
+            </div>
+            <h3>Nossa Loja</h3>
+            <p>Quer adquirir vantagens, itens exclusivos ou apoiar o nosso projeto? Visite a nossa loja oficial diretamente no Discord institucional.</p>
+            <a href="https://discord.gg/QqXz29rZfp" class="shop-btn" target="_blank">
+                <i class="fa-solid fa-cart-shopping"></i> Visitar Loja
+            </a>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Last Games. Todos os direitos reservados. Este servidor não tem afiliação com a Mojang Studios.</p>
+    </footer>
+
+    <a href="https://discord.gg/SaKk9XB8a" class="discord-floating-btn" target="_blank" title="Entre no nosso Discord">
+        <i class="fa-brands fa-discord"></i>
+    </a>
+
+</body>
+</html>
